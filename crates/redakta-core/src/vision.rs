@@ -124,40 +124,12 @@ impl RedaktaVisionEngine {
         ])?;
 
         let (shape, data) = outputs[0].try_extract_tensor::<f32>()?;
-        if shape.len() != 3 {
-            anyhow::bail!("Unexpected YOLO ONNX output shape: {:?}", shape);
-        }
-
-        // Standard Ultralytics ONNX layout: (1, 4 + num_classes, num_anchors)
-        let dim1 = shape[1] as usize;
-        let dim2 = shape[2] as usize;
-        let num_classes = VISION_LABELS.len();
-        let channels_first = dim1 == 4 + num_classes;
-        let n_anchors = if channels_first { dim2 } else { dim1 };
-        let stride = if channels_first { dim2 } else { dim1 };
-
         let mut candidates: Vec<(usize, f32, [f32; 4])> = Vec::new();
-        for a in 0..n_anchors {
-            let (cx, cy, bw, bh) = if channels_first {
-                (
-                    data[0 * stride + a],
-                    data[1 * stride + a],
-                    data[2 * stride + a],
-                    data[3 * stride + a],
-                )
-            } else {
-                let base = a * stride;
-                (data[base], data[base + 1], data[base + 2], data[base + 3])
-            };
-
+        for row in detection_rows(&shape, data)? {
+            let [cx, cy, bw, bh, scores @ ..] = row;
             let mut best_cls = 0usize;
             let mut best_score = 0.0f32;
-            for c in 0..num_classes {
-                let s = if channels_first {
-                    data[(4 + c) * stride + a]
-                } else {
-                    data[a * stride + 4 + c]
-                };
+            for (c, s) in scores.into_iter().enumerate() {
                 if s > best_score {
                     best_score = s;
                     best_cls = c;
@@ -192,6 +164,36 @@ impl RedaktaVisionEngine {
             })
             .collect())
     }
+}
+
+const DETECTION_FIELDS: usize = 4 + VISION_LABELS.len();
+
+/// Yield one box and its class scores per anchor, regardless of ONNX axis order.
+fn detection_rows<'a>(
+    shape: &[i64],
+    data: &'a [f32],
+) -> Result<impl Iterator<Item = [f32; DETECTION_FIELDS]> + 'a> {
+    let fields = DETECTION_FIELDS as i64;
+    let (anchors, channels_first) = match shape {
+        [1, c, n] if *c == fields => (*n, true),
+        [1, n, c] if *c == fields => (*n, false),
+        _ => anyhow::bail!("Unexpected YOLO ONNX output shape: {:?}", shape),
+    };
+    let count = usize::try_from(anchors)?;
+    anyhow::ensure!(
+        count.checked_mul(DETECTION_FIELDS) == Some(data.len()),
+        "YOLO tensor size does not match shape {:?}",
+        shape
+    );
+    Ok((0..count).map(move |anchor| {
+        std::array::from_fn(|field| {
+            if channels_first {
+                data[field * count + anchor]
+            } else {
+                data[anchor * DETECTION_FIELDS + field]
+            }
+        })
+    }))
 }
 
 fn box_iou(a: &[f32; 4], b: &[f32; 4]) -> f32 {
@@ -391,6 +393,27 @@ pub fn is_supported_document_path(path: &Path) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn detection_rows_agree_across_onnx_layouts() {
+        let fields = DETECTION_FIELDS as i64;
+        let rows: Vec<f32> = (0..3 * DETECTION_FIELDS).map(|i| i as f32).collect();
+        let columns: Vec<f32> = (0..DETECTION_FIELDS)
+            .flat_map(|f| rows.chunks_exact(DETECTION_FIELDS).map(move |row| row[f]))
+            .collect();
+        for (shape, data) in [([1, 3, fields], &rows), ([1, fields, 3], &columns)] {
+            let decoded: Vec<f32> = detection_rows(&shape, data).unwrap().flatten().collect();
+            assert_eq!(decoded, rows);
+        }
+    }
+
+    #[test]
+    fn detection_rows_reject_incompatible_output() {
+        let fields = DETECTION_FIELDS as i64;
+        assert!(detection_rows(&[2, fields, 1], &[0.0; DETECTION_FIELDS * 2]).is_err());
+        assert!(detection_rows(&[1, 2, 3], &[0.0; 6]).is_err());
+        assert!(detection_rows(&[1, 2, fields], &[0.0; DETECTION_FIELDS]).is_err());
+    }
 
     #[test]
     fn test_image_extension_detection() {
