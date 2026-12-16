@@ -37,3 +37,7 @@ cargo build --release -p redakta-core
 ## Authors & License
 
 M. Dedi Irawan & Rivaldo Harviansyah (NusaTerra). Released under the **MIT License**.
+
+## Website build
+
+Run `node scripts/build-web.mjs --preview` and serve the printed directory on loopback. Check English and Indonesian, both editions, and the sample before publishing the Pages preview. On an approved release run the same command without `--preview` at the verified commit. Deploy only the output directory. This does not build or tag a native app.

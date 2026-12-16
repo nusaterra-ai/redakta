@@ -7,11 +7,11 @@
 
   function sync() {
     if (!burnBtn || !inspCount) return;
-    inspCount.textContent = armed.size + " / 5 selected";
+    inspCount.textContent = armed.size + local(" / 5 selected", " / 5 dipilih");
     burnBtn.textContent =
       mode === "burned"
-        ? "Edit selection"
-        : "Preview (" + armed.size + ")";
+        ? local("Edit selection", "Ubah pilihan")
+        : local("Preview (", "Pratinjau (") + armed.size + ")";
 
     document.querySelectorAll(".pii-token").forEach((el) => {
       const id = el.dataset.id;
@@ -44,6 +44,7 @@
     });
   });
 
+  document.addEventListener("languagechange", sync);
   sync();
 })();
 
@@ -68,12 +69,16 @@ const PROOF_DATA = {
   digital: {
     before: "assets/digital-before.webp",
     after: "assets/digital-after.webp",
+    titleID: "Surat Keterangan Verifikasi Bantuan (PDF digital)",
+    descID: "Nomor paspor tertutup, tetapi labelnya keliru, yaitu REKENING. Periksa posisi dan label setiap tanda.",
     title: "Surat Keterangan Verifikasi Bantuan (Digital PDF)",
     desc: "The passport number is covered but incorrectly labeled REKENING (bank account). Review both the placement and the label of each mark.",
   },
   scanned: {
     before: "assets/scanned-before.webp",
     after: "assets/scanned-after.webp",
+    titleID: "Pindaian fotokopi berstempel (OCR)",
+    descID: "Contoh ini menggunakan Tesseract OCR bahasa Indonesia sebelum model teks menandai data pribadi. Periksa tulisan yang buram atau miring.",
     title: "Photocopied & Rubber-Stamped Scan (Zero Text Layer, OCR)",
     desc: "This example uses Indonesian Tesseract OCR before the text model marks personal details. Check blurry or skewed text carefully.",
   },
@@ -95,8 +100,7 @@ document.querySelectorAll("#proof-tabs button").forEach((btn) => {
     activate("#proof-tabs button",btn);
     document.getElementById("img-before").src = item.before;
     document.getElementById("img-after").src = item.after;
-    document.getElementById("proof-title").textContent = item.title;
-    document.getElementById("proof-desc").textContent = item.desc;
+    showProofText(item);
   });
 });
 
@@ -109,8 +113,8 @@ import numpy as np, onnxruntime as ort
 from huggingface_hub import hf_hub_download
 from tokenizers import Tokenizer
 
-model = hf_hub_download("nusaterra/redakta-pdp-278m", "onnx/model_int8.onnx")
-tok_f = hf_hub_download("nusaterra/redakta-pdp-278m", "onnx/tokenizer.json")
+rev = "80aa5febb3a2f8b25065e2fdf03a080126a8391d"\nmodel = hf_hub_download("nusaterra/redakta-pdp-278m", "onnx/model_int8.onnx", revision=rev)
+tok_f = hf_hub_download("nusaterra/redakta-pdp-278m", "onnx/tokenizer.json", revision=rev)
 
 tok = Tokenizer.from_file(tok_f)
 sess = ort.InferenceSession(model, providers=["CPUExecutionProvider"])
@@ -128,6 +132,7 @@ from transformers import pipeline
 redactor = pipeline(
     "token-classification",
     model="nusaterra/redakta-pdp-278m",
+    revision="80aa5febb3a2f8b25065e2fdf03a080126a8391d",
     aggregation_strategy="simple",
 )
 
@@ -158,7 +163,7 @@ document.querySelectorAll(".code-tab").forEach((tab) => {
   tab.addEventListener("click", () => {
     activeTab = tab.dataset.tab;
     activate(".code-tab",tab);
-    copyBtn.textContent = "Copy";
+    copyBtn.textContent = local("Copy", "Salin");
     if (codePre) codePre.textContent = CODE_SNIPPETS[activeTab];
   });
 });
@@ -169,11 +174,49 @@ if (copyBtn) {
   copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(CODE_SNIPPETS[activeTab]);
-      copyBtn.textContent = "Copied";
-      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
+      copyBtn.textContent = local("Copied", "Tersalin");
+      setTimeout(() => { copyBtn.textContent = local("Copy", "Salin"); }, 1400);
     } catch {
       window.getSelection().selectAllChildren(codePre);
-      copyBtn.textContent = "Select & copy";
+      copyBtn.textContent = local("Select & copy", "Pilih dan salin");
     }
   });
 }
+
+function local(en, id) {
+  return document.documentElement.lang === "id" ? id : en;
+}
+function showProofText(item) {
+  document.getElementById("proof-title").textContent = local(item.title, item.titleID);
+  document.getElementById("proof-desc").textContent = local(item.desc, item.descID);
+}
+const englishTitle = document.title;
+const locales = document.querySelectorAll(".locale button");
+function changeLanguage(lang) {
+  document.documentElement.lang = lang;
+  document.title = local(englishTitle, "NusaTerra Workbench · Samarkan data pribadi pada PDF dan foto");
+  locales.forEach(b=>b.setAttribute("aria-pressed",String(b.lang===lang)));
+  document.querySelectorAll("[data-idn]").forEach(el=>{
+    el.dataset.eng ??= el.textContent;
+    el.textContent = local(el.dataset.eng, el.dataset.idn);
+  });
+  document.querySelectorAll(".bundle a").forEach(el=>{
+    el.dataset.enLabel ??= el.getAttribute("aria-label");
+    if(el.dataset.enLabel) el.setAttribute("aria-label",local(el.dataset.enLabel,el.dataset.enLabel.replace("Download","Unduh").replace("Checksum for","Checksum untuk")));
+  });
+  document.querySelector("#compare-range").ariaLabel = local("Compare original and redacted PDF","Bandingkan PDF asli dengan hasil penyamaran");
+  document.querySelector("#proof-tabs").ariaLabel = local("Document type","Jenis dokumen");
+  document.querySelector(".wb-frame").ariaLabel = local("Interactive Workbench example","Contoh interaktif Workbench");
+  document.getElementById("img-before").alt = local("Original sample before redaction","Contoh asli sebelum penyamaran");
+  document.getElementById("img-after").alt = local("Sample after redaction","Contoh hasil penyamaran");
+  showProofText(PROOF_DATA[document.querySelector("#proof-tabs .active").dataset.proof]);
+  copyBtn.textContent = local("Copy", "Salin");
+  document.dispatchEvent(new Event("languagechange"));
+}
+locales.forEach(b => b.onclick = ()=>{
+  changeLanguage(b.lang);
+  try { localStorage.setItem("nt_lang",b.lang); } catch {}
+});
+let preferred;
+try { preferred = localStorage.getItem("nt_lang"); } catch {}
+changeLanguage((preferred || navigator.language).startsWith("id") ? "id" : "en");

@@ -9,22 +9,23 @@
   <link rel="stylesheet" href="redakta-obsidian.css" />
 </head>
 <body>
-  <a class="skip" href="#download">Skip to downloads</a>
+  <a class="skip" href="#download"><span data-idn="Langsung ke unduhan">Skip to downloads</span></a>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark">NT</span>
+      <a class="brand" href="https://nusaterra.site/">
+        <img src="assets/favicon.svg" width="28" height="28" alt="">
         <span class="brand-name">NusaTerra</span>
         <span class="brand-sub">Workbench</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="https://nusaterra.site">NusaTerra</a>
-        <a href="#download">Download</a>
-        <a href="#proof">Before / After</a>
-        <a href="#benchmarks">Benchmarks</a>
+        <a href="https://nusaterra.site/models/redakta/"><span data-idn="Model">Models</span></a>
+        <a href="#download"><span data-idn="Unduh">Download</span></a>
+        <a href="#proof"><span data-idn="Perbandingan">Before / After</span></a>
+        <a href="#benchmarks"><span data-idn="Hasil uji">Benchmarks</span></a>
         <a href="#developer">API &amp; CLI</a>
       </nav>
-      <a class="btn btn-primary btn-sm" href="#download">Get Workbench</a>
+      <div class="locale" role="group" aria-label="Language / Bahasa"><button lang="en" aria-pressed="true">EN</button><button lang="id" aria-pressed="false">ID</button></div>
+      <a class="btn btn-primary btn-sm" href="#download"><span data-idn="Unduh">Get Workbench</span></a>
     </div>
   </header>
 
@@ -34,13 +35,13 @@
       <div class="wrap">
         <div class="hero-head">
           <div class="kicker"><span class="kicker-dot"></span> NUSATERRA WORKBENCH · v0.4.0</div>
-          <h1>Review personal details before you share a file.</h1>
-          <p class="hero-lead">Redakta Text flags personal details in Indonesian PDFs. Redakta Vision finds faces and signatures in photos. Review the marks, export a copy and check every page.</p>
+          <h1><span data-idn="Periksa data pribadi sebelum berbagi berkas.">Review personal details before you share a file.</span></h1>
+          <p class="hero-lead"><span data-idn="Redakta Text menandai data pribadi dalam PDF berbahasa Indonesia. Redakta Vision menemukan wajah dan tanda tangan pada foto. Tinjau tanda, ekspor salinan, lalu periksa setiap halaman.">Redakta Text flags personal details in Indonesian PDFs. Redakta Vision finds faces and signatures in photos. Review the marks, export a copy and check every page.</span></p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#download">Choose your download ↓</a>
-            <a class="btn" href="#proof">See exported PDFs</a>
+            <a class="btn btn-primary" href="#download"><span data-idn="Pilih unduhan ↓">Choose your download ↓</span></a>
+            <a class="btn" href="#proof"><span data-idn="Lihat hasil ekspor PDF">See exported PDFs</span></a>
           </div>
-          <p class="hero-note">Try the sample below. Select fields and choose Preview. This simulation does not save or redact a real file.</p>
+          <p class="hero-note"><span data-idn="Coba contoh di bawah. Pilih bagian yang ingin disamarkan lalu tekan Pratinjau. Simulasi ini tidak menyimpan atau mengubah berkas asli.">Try the sample below. Select fields and choose Preview. This simulation does not save or redact a real file.</span></p>
         </div>
 
         <!-- Interactive Obsidian GPUI Workbench -->
@@ -48,7 +49,7 @@
           <div class="wb-bar">
             <div class="wb-bar-left">
               <div class="wb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="wb-file">Sample · Lamaran.pdf</span>
+              <span class="wb-file"><span data-idn="Contoh · Lamaran.pdf">Sample · Lamaran.pdf</span></span>
             </div>
             <div class="wb-bar-right">
               <button id="wb-burn-btn" class="wb-burn-btn" type="button">Preview (5)</button>
@@ -57,10 +58,10 @@
 
           <div class="wb-body">
             <div class="wb-stage">
-              <div class="doc-sheet">
+              <div class="doc-sheet" lang="id">
                 <div class="doc-sheet-head">
-                  <span>PAGE 1 OF 1 · DIGITAL TEXT LAYER</span>
-                  <span>GREEN = PUBLIC PRESERVED</span>
+                  <span><span data-idn="HALAMAN 1 DARI 1 · TEKS DIGITAL">PAGE 1 OF 1 · DIGITAL TEXT LAYER</span></span>
+                  <span><span data-idn="HIJAU = TETAP TERLIHAT">GREEN = PUBLIC PRESERVED</span></span>
                 </div>
                 Kepada Yth. <span class="safe-token">PT. Samudera Pasifik</span><br />
                 <span class="safe-token">Jl. Merdeka Selatan No. 99</span>, Jakarta Barat<br /><br />
@@ -76,7 +77,7 @@
 
             <aside class="wb-inspector">
               <div class="insp-head">
-                <span>DETECTED FINDINGS</span>
+                <span><span data-idn="HASIL DETEKSI">DETECTED FINDINGS</span></span>
                 <span id="insp-count" aria-live="polite" class="insp-count">5 / 5 selected</span>
               </div>
 
@@ -124,11 +125,11 @@
 
           <div class="wb-status">
             <div class="wb-status-left">
-              <span class="status-ok"><i></i> DEMO · NO EXPORT</span>
-              <span>Redakta Text · sample</span>
-              <span>Digital PDF</span>
+              <span class="status-ok"><i></i> <span data-idn="DEMO · TANPA EKSPOR">DEMO · NO EXPORT</span></span>
+              <span><span data-idn="Redakta Text · contoh">Redakta Text · sample</span></span>
+              <span><span data-idn="PDF digital">Digital PDF</span></span>
             </div>
-            <span>Select the details to hide</span>
+            <span><span data-idn="Pilih data yang ingin disamarkan">Select the details to hide</span></span>
           </div>
         </div>
 
@@ -137,13 +138,14 @@
     <section id="download" tabindex="-1" class="section">
       <div class="wrap">
         <div class="sec-eyebrow">DESKTOP · v0.4.0</div>
-        <h2>Choose your edition</h2>
+        <h2><span data-idn="Pilih edisi">Choose your edition</span></h2>
+        <a class="model-link" href="https://nusaterra.site/models/redakta/"><span data-idn="Versi model dan checksum ↗">Model versions and checksums ↗</span></a>
         <div class="two-col editions">
-          <div><h3>All-in-One</h3><p>Both models are included. Windows and macOS include Tesseract OCR. Install Tesseract separately on Linux before going offline. The code and Text weights use MIT. The included <a href="https://huggingface.co/nusaterra/redakta-vision-9m">Vision weights use AGPL-3.0</a>.</p></div>
-          <div><h3>Lite</h3><p>Manage models yourself. Import local files in Models, or connect to Hugging Face to download only what you need. Scanning runs on your computer.</p></div>
+          <div><h3>All-in-One</h3><p><span data-idn="Kedua model sudah disertakan. Windows dan macOS menyertakan Tesseract OCR. Di Linux, pasang Tesseract secara terpisah sebelum bekerja luring. Kode aplikasi dan bobot Text berlisensi MIT.">Both models are included. Windows and macOS include Tesseract OCR. Install Tesseract separately on Linux before going offline. The code and Text weights use MIT. The included</span> <a href="https://huggingface.co/nusaterra/redakta-vision-9m"><span data-idn="Bobot Vision berlisensi AGPL-3.0">Vision weights use AGPL-3.0</span></a>.</p></div>
+          <div><h3>Lite</h3><p><span data-idn="Kelola model sendiri. Impor berkas lokal di menu Models atau unduh model dari Hugging Face. Pemindaian berjalan di komputer Anda.">Manage models yourself. Import local files in Models, or connect to Hugging Face to download only what you need. Scanning runs on your computer.</span></p></div>
         </div>
         <div class="dl-grid">
-          <article class="dl-card"><h3>Windows x64</h3><p>Run Setup or extract the whole ZIP before opening NusaTerra.exe.</p>
+          <article class="dl-card"><h3>Windows x64</h3><p><span data-idn="Jalankan Setup atau ekstrak seluruh isi ZIP sebelum membuka NusaTerra.exe.">Run Setup or extract the whole ZIP before opening NusaTerra.exe.</span></p>
             <h4>All-in-One</h4>
             <div class="bundle"><a aria-label="Download Windows x64 all-in-one Setup" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-windows-x64-all-in-one-setup.exe">Setup · 314 MB ↓</a><a aria-label="SHA-256 Windows x64 all-in-one Setup" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-windows-x64-all-in-one-setup.exe.sha256">SHA-256</a></div>
             <div class="bundle"><a aria-label="Download Windows x64 all-in-one ZIP" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-windows-x64-all-in-one.zip">ZIP · 319 MB ↓</a><a aria-label="SHA-256 Windows x64 all-in-one ZIP" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-windows-x64-all-in-one.zip.sha256">SHA-256</a></div>
@@ -151,20 +153,20 @@
             <div class="bundle"><a aria-label="Download Windows x64 lite Setup" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-windows-x64-lite-setup.exe">Setup · 62 MB ↓</a><a aria-label="SHA-256 Windows x64 lite Setup" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-windows-x64-lite-setup.exe.sha256">SHA-256</a></div>
             <div class="bundle"><a aria-label="Download Windows x64 lite ZIP" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-windows-x64-lite.zip">ZIP · 74 MB ↓</a><a aria-label="SHA-256 Windows x64 lite ZIP" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-windows-x64-lite.zip.sha256">SHA-256</a></div>
           </article>
-          <article class="dl-card"><h3>macOS · Apple silicon</h3><p>Open the disk image and drag the app into Applications. For M-series Macs.</p>
+          <article class="dl-card"><h3>macOS · Apple silicon</h3><p><span data-idn="Buka berkas DMG dan seret aplikasi ke Applications. Untuk Mac seri M.">Open the disk image and drag the app into Applications. For M-series Macs.</span></p>
             <h4>All-in-One</h4>
             <div class="bundle"><a aria-label="Download macOS · Apple silicon all-in-one DMG" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-macos-arm64-all-in-one.dmg">DMG · 292 MB ↓</a><a aria-label="SHA-256 macOS · Apple silicon all-in-one DMG" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-macos-arm64-all-in-one.dmg.sha256">SHA-256</a></div>
             <h4>Lite</h4>
             <div class="bundle"><a aria-label="Download macOS · Apple silicon lite DMG" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-macos-arm64-lite.dmg">DMG · 40 MB ↓</a><a aria-label="SHA-256 macOS · Apple silicon lite DMG" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-macos-arm64-lite.dmg.sha256">SHA-256</a></div>
           </article>
-          <article class="dl-card"><h3>Linux x64</h3><p>Extract and run ./nusaterra. For scanned PDFs, install Tesseract on your system.</p>
+          <article class="dl-card"><h3>Linux x64</h3><p><span data-idn="Ekstrak lalu jalankan ./nusaterra. Untuk PDF pindaian, pasang Tesseract di sistem Anda.">Extract and run ./nusaterra. For scanned PDFs, install Tesseract on your system.</span></p>
             <h4>All-in-One</h4>
             <div class="bundle"><a aria-label="Download Linux x64 all-in-one TAR.GZ" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-linux-x64-all-in-one.tar.gz">TAR.GZ · 291 MB ↓</a><a aria-label="SHA-256 Linux x64 all-in-one TAR.GZ" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-linux-x64-all-in-one.tar.gz.sha256">SHA-256</a></div>
             <h4>Lite</h4>
             <div class="bundle"><a aria-label="Download Linux x64 lite TAR.GZ" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-linux-x64-lite.tar.gz">TAR.GZ · 44 MB ↓</a><a aria-label="SHA-256 Linux x64 lite TAR.GZ" href="https://github.com/nusaterra-ai/redakta/releases/download/v0.4.0/NusaTerra-Workbench-v0.4.0-linux-x64-lite.tar.gz.sha256">SHA-256</a></div>
           </article>
         </div>
-        <p class="verify">Before installing, compare the file’s SHA-256 hash with its matching checksum. <a href="https://github.com/nusaterra-ai/redakta/releases/tag/v0.4.0">Release notes and all files ↗</a></p>
+        <p class="verify"><span data-idn="Sebelum memasang, cocokkan hash SHA-256 berkas dengan checksum yang tersedia.">Before installing, compare the file’s SHA-256 hash with its matching checksum.</span> <a href="https://github.com/nusaterra-ai/redakta/releases/tag/v0.4.0"><span data-idn="Catatan rilis dan semua berkas ↗">Release notes and all files ↗</span></a></p>
       </div>
     </section>
 
@@ -173,19 +175,19 @@
       <div class="wrap">
         <div class="proof-head">
           <div>
-            <div class="sec-eyebrow">SAMPLE OUTPUT · CHECK EVERY FIELD</div>
-            <h2>Compare the sample PDFs.</h2>
+            <div class="sec-eyebrow"><span data-idn="CONTOH HASIL · PERIKSA SETIAP BAGIAN">SAMPLE OUTPUT · CHECK EVERY FIELD</span></div>
+            <h2><span data-idn="Bandingkan contoh PDF.">Compare the sample PDFs.</span></h2>
           </div>
           <div id="proof-tabs" aria-label="Document type" class="seg" role="group">
-            <button class="active" data-proof="digital" type="button">Digital PDF</button>
-            <button data-proof="scanned" type="button">Photocopied Scan (OCR)</button>
+            <button class="active" data-proof="digital" type="button"><span data-idn="PDF digital">Digital PDF</span></button>
+            <button data-proof="scanned" type="button"><span data-idn="Pindaian fotokopi (OCR)">Photocopied Scan (OCR)</span></button>
           </div>
         </div>
 
         <div class="proof-grid">
           <div class="compare-box">
-            <span class="compare-tag left">ORIGINAL</span>
-            <span class="compare-tag right">BURNED · REDAKTA</span>
+            <span class="compare-tag left"><span data-idn="ASLI">ORIGINAL</span></span>
+            <span class="compare-tag right"><span data-idn="HASIL REDAKTA">BURNED · REDAKTA</span></span>
             <div class="compare-layer">
               <img id="img-before" src="assets/digital-before.webp" alt="Original Indonesian verification document before Redakta redaction" />
             </div>
@@ -205,10 +207,10 @@
             </div>
 
             <div class="panel">
-              <h3>Why real redaction isn&rsquo;t a black rectangle</h3>
+              <h3><span data-idn="Mengapa kotak hitam saja tidak cukup?">Why real redaction isn&rsquo;t a black rectangle</span></h3>
               <p>
-                Drawing a box over text can leave the underlying digits selectable.
-                Workbench replaces the selected pixels in the exported copy. Open that copy and check for missed text or images. Keep the original and any audit file private.
+                <span data-idn="Jika teks hanya ditutupi kotak hitam, angkanya mungkin masih bisa disalin. Workbench mengganti piksel yang dipilih pada salinan hasil ekspor. Periksa teks atau gambar yang terlewat. Simpan berkas asli dan catatan audit secara pribadi.">Drawing a box over text can leave the underlying digits selectable.
+                Workbench replaces the selected pixels in the exported copy. Open that copy and check for missed text or images. Keep the original and any audit file private.</span>
               </p>
             </div>
           </div>
@@ -219,34 +221,34 @@
     <!-- Benchmarks -->
     <section id="benchmarks" class="section">
       <div class="wrap">
-        <div class="sec-eyebrow">TEXT MODEL · BENCHMARK LIMITS</div>
-        <h2>What does Redakta Text miss?</h2>
-        <p class="sec-lead">Workbench v0.4.0 packages Redakta Text v2.2 in All-in-One. The earlier preprint tests v2.1 on synthetic administrative documents. Strict F1 measures exact field matches. Leakage counts private spans with less than 70% coverage. These tests exclude Vision.</p>
+        <div class="sec-eyebrow"><span data-idn="MODEL TEKS · BATASAN PENGUJIAN">TEXT MODEL · BENCHMARK LIMITS</span></div>
+        <h2><span data-idn="Apa yang terlewat oleh Redakta Text?">What does Redakta Text miss?</span></h2>
+        <p class="sec-lead"><span data-idn="Workbench v0.4.0 edisi All-in-One menyertakan Redakta Text v2.2. Pracetak sebelumnya menguji v2.1 pada dokumen administrasi sintetis. F1 ketat mengukur kecocokan persis. Data pribadi yang tertutup kurang dari 70% dihitung sebagai kebocoran. Uji ini tidak mencakup Vision.">Workbench v0.4.0 packages Redakta Text v2.2 in All-in-One. The earlier preprint tests v2.1 on synthetic administrative documents. Strict F1 measures exact field matches. Leakage counts private spans with less than 70% coverage. These tests exclude Vision.</span></p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Test set</th><th>Strict F1</th><th>Leakage</th></tr></thead>
+            <thead><tr><th><span data-idn="Data uji">Test set</span></th><th><span data-idn="F1 ketat">Strict F1</span></th><th><span data-idn="Kebocoran">Leakage</span></th></tr></thead>
             <tbody>
-              <tr><th scope="row">150 matched documents</th><td>99.73%</td><td>0.00%</td></tr>
-              <tr><th scope="row">750 held-out documents</th><td>99.56%</td><td>0.03%</td></tr>
+              <tr><th scope="row"><span data-idn="150 dokumen pembanding">150 matched documents</span></th><td><span data-idn="99,73%">99.73%</span></td><td><span data-idn="0,00%">0.00%</span></td></tr>
+              <tr><th scope="row"><span data-idn="750 dokumen uji">750 held-out documents</span></th><td><span data-idn="99,56%">99.56%</span></td><td><span data-idn="0,03%">0.03%</span></td></tr>
             </tbody>
           </table>
         </div>
-        <div class="zeroshot-box"><p>Name detection scored 81.6% F1 on NERGRIT news and 82.6% on WikiANN-id. Check names, addresses and poorly scanned areas yourself.</p>
-          <a href="paper/redakta-uupdp-2026.pdf" class="btn">Read the preprint ↗</a></div>
+        <div class="zeroshot-box"><p><span data-idn="Deteksi nama mencapai F1 sebesar 81,6% pada NERGRIT dan 82,6% pada WikiANN-id. Periksa kembali nama, alamat, dan bagian yang buram.">Name detection scored 81.6% F1 on NERGRIT news and 82.6% on WikiANN-id. Check names, addresses and poorly scanned areas yourself.</span></p>
+          <a href="paper/redakta-uupdp-2026.pdf" class="btn"><span data-idn="Baca pracetak ↗">Read the preprint ↗</span></a></div>
       </div>
     </section>
 
     <!-- Developer Bench -->
     <section id="developer" class="section">
       <div class="wrap">
-        <div class="sec-eyebrow">REDAKTA TEXT · DEVELOPER TOOLS</div>
-        <h2>Drop straight into Python, ONNX, or Rust.</h2>
-        <p class="sec-lead">Use the native desktop app, integrate the standalone Rust CLI into batch scripts, or pull the INT8 ONNX model directly from Hugging Face.</p>
+        <div class="sec-eyebrow"><span data-idn="REDAKTA TEXT · ALAT PENGEMBANG">REDAKTA TEXT · DEVELOPER TOOLS</span></div>
+        <h2><span data-idn="Gunakan Python, ONNX, atau Rust.">Drop straight into Python, ONNX, or Rust.</span></h2>
+        <p class="sec-lead"><span data-idn="Gunakan aplikasi desktop, jalankan CLI Rust untuk memproses banyak berkas, atau unduh model INT8 ONNX dari Hugging Face.">Use the native desktop app, integrate the standalone Rust CLI into batch scripts, or pull the INT8 ONNX model directly from Hugging Face.</span></p>
 
         <div class="code-shell">
           <div class="code-bar">
             <div class="code-tabs">
-              <button class="code-tab active" data-tab="onnx" type="button">Zero-PyTorch ONNX</button>
+              <button class="code-tab active" data-tab="onnx" type="button"><span data-idn="ONNX tanpa PyTorch">Zero-PyTorch ONNX</span></button>
               <button class="code-tab" data-tab="transformers" type="button">Transformers</button>
               <button class="code-tab" data-tab="cli" type="button">Rust CLI</button>
               <button class="code-tab" data-tab="bibtex" type="button">BibTeX</button>
@@ -259,15 +261,15 @@
         <div class="links-grid">
           <a class="link-card" href="https://huggingface.co/nusaterra/redakta-pdp-278m" target="_blank" rel="noopener">
             <strong>Hugging Face &middot; nusaterra/redakta-pdp-278m</strong>
-            <span>Redakta Text weights and tokenizer (MIT)</span>
+            <span><span data-idn="Bobot dan tokenizer Redakta Text (MIT)">Redakta Text weights and tokenizer (MIT)</span></span>
           </a>
           <a class="link-card" href="https://github.com/nusaterra-ai/redakta" target="_blank" rel="noopener">
             <strong>GitHub &middot; nusaterra-ai/redakta</strong>
-            <span>Pure Rust GPUI workbench, redakta-core engine, and release CI</span>
+            <span><span data-idn="Aplikasi GPUI berbasis Rust, mesin redakta-core, dan proses rilis">Pure Rust GPUI workbench, redakta-core engine, and release CI</span></span>
           </a>
           <a class="link-card" href="paper/redakta-uupdp-2026.pdf" target="_blank" rel="noopener">
-            <strong>Technical Preprint (PDF)</strong>
-            <span>Text model evaluation, controls and limitations</span>
+            <strong><span data-idn="Pracetak teknis (PDF)">Technical Preprint (PDF)</span></strong>
+            <span><span data-idn="Evaluasi model teks, kontrol, dan batasan">Text model evaluation, controls and limitations</span></span>
           </a>
         </div>
       </div>
@@ -281,7 +283,7 @@
         <a href="https://nusaterra.site">NusaTerra</a>
         <a href="https://huggingface.co/nusaterra/redakta-pdp-278m" target="_blank" rel="noopener">Hugging Face</a>
         <a href="https://github.com/nusaterra-ai/redakta" target="_blank" rel="noopener">GitHub</a>
-        <a href="paper/redakta-uupdp-2026.pdf" target="_blank" rel="noopener">Paper</a>
+        <a href="paper/redakta-uupdp-2026.pdf" target="_blank" rel="noopener"><span data-idn="Makalah">Paper</span></a>
       </div>
     </div>
   </footer>
