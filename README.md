@@ -1,25 +1,19 @@
-# Redakta by NusaTerra
+# NusaTerra Workbench
 
-**Air-gapped Indonesian UU PDP (UU No. 27 Tahun 2022) PDF & OCR PII Redactor** built in **100% Pure Rust** (**GPUI** native desktop UI + ONNX Runtime INT8 + Hugging Face `tokenizers` + PDFium). Zero Electron, zero WebView, zero Python.
+Review and redact Indonesian PDFs and images locally. Redakta Text suggests text spans. Redakta Vision suggests regions such as faces and signatures. Inspect every page before sharing. Automated detection can miss sensitive details.
 
-- **Website & Offline Installers:** [https://redakta.nusaterra.site](https://redakta.nusaterra.site) ([NusaTerra](https://nusaterra.site))
-- **Open Model Weights (MIT):** [https://huggingface.co/nusaterra/redakta-pdp-278m](https://huggingface.co/nusaterra/redakta-pdp-278m)
-- **Technical Preprint:** [`web/paper/redakta-uupdp-2026.pdf`](web/paper/redakta-uupdp-2026.pdf)
-
-## Highlights
-
-- **99.73% Strict Span F1 · 0.00% PII Leakage · 0.44% Distractor FPR** on the 150-doc matched unseen Indonesian administrative benchmark (beating 2-shot `Qwen2.5-7B`, 53x-larger 2-shot `Qwen2.5-14B`, and QLoRA fine-tuned `Qwen2.5-7B` on T4 GPU).
-- **102.2 ms/doc on plain laptop CPU** — 211x faster than QLoRA-7B on GPU, with **zero GPU**, **zero cloud API**, and **zero Python** at runtime.
-- **Forensic Pixel-Burn Redaction:** Permanently destroys original PII glyphs and document metadata on both native digital PDFs and photocopied image-only scans (`--ocr auto`).
-- **All-in-One Offline Desktop App (~280 MB):** Bundles the 265 MB INT8 ONNX model, tokenizer, PDFium, and Indonesian OCR data directly inside the installer so casual users can unplug Wi-Fi before first launch.
+- [Desktop editions and checksums](https://redakta.nusaterra.site/#download) for Windows x64, Apple silicon and Linux x64.
+- All-in-One includes both models. Lite lets you import models locally or download them from Hugging Face. Linux users need Tesseract for OCR.
+- The source and [Text model](https://huggingface.co/nusaterra/redakta-pdp-278m) use MIT. [Vision weights](https://huggingface.co/nusaterra/redakta-vision-9m) carry AGPL-3.0.
+- The [text preprint](web/paper/redakta-uupdp-2026.pdf) reports 99.73% strict F1 on 150 matched documents and 99.56% on the full 750. Leakage rates were 0.00% and 0.03%. These are benchmark outcomes for v2.1. Always inspect the exported file.
 
 ## Repository Layout
 
 - `crates/redakta-core/` — Pure Rust inference (`ort` + `tokenizers`), PDFium extraction, Tesseract TSV OCR, forensic pixel-burn, and `redakta-cli` binary.
 - `crates/redakta-app/` — Pure Rust **GPUI** (`gpui-kit`) native desktop application (`Redakta`) wrapping `redakta-core`.
-- `web/` — Release website deployed to `https://nusaterra.site` (Cloudflare Pages).
+- `web/` — Release website deployed to `https://redakta.nusaterra.site` (Cloudflare Pages).
 - `hf_card/` — Hugging Face Model Card for `nusaterra/redakta-pdp-278m`.
-- `.github/workflows/release.yml` — Automated multi-OS release pipeline building bundled offline installers for Windows, macOS (ARM64 + x64), and Linux.
+- `.github/workflows/release.yml` — Automated multi-OS release pipeline building bundled offline installers for Windows, macOS (ARM64), and Linux.
 
 ## Building Locally
 
@@ -29,7 +23,7 @@ cargo build --release -p redakta-core
 
 # Run on a digital or scanned PDF
 ./target/release/redakta-cli \
-  input.pdf output_REDACTED.pdf ./app/src-tauri/resources/model \
+  input.pdf output_REDACTED.pdf ./resources/model \
   --ocr auto --min-score 0.50 --audit output_AUDIT.json
 ```
 

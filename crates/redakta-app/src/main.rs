@@ -37,7 +37,7 @@ const BORDER_STRONG: u32 = 0x323846;
 
 const TEXT_PRIMARY: u32 = 0xf2f4f8;
 const TEXT_SECONDARY: u32 = 0x9aa2b1;
-const TEXT_MUTED: u32 = 0x646c7a;
+const TEXT_MUTED: u32 = 0x909bad;
 
 const CRIMSON: u32 = 0xef4444;
 const CRIMSON_SOFT: u32 = 0x281317;
@@ -606,7 +606,7 @@ impl RedaktaApp {
     #[cfg(not(feature = "model-downloader"))]
     fn start_model_download(&mut self, _model: ModelId, cx: &mut Context<Self>) {
         self.model_error = Some(
-            "This All-in-One Offline build compiles with zero HTTP code. Use Import Local (USB) to load external ONNX files."
+            "All-in-One includes both models. Use Import Local to load another ONNX file."
                 .to_string(),
         );
         cx.notify();
@@ -2668,20 +2668,20 @@ impl RedaktaApp {
                         .text_size(px(10.5))
                         .font_weight(FontWeight::MEDIUM)
                         .text_color(rgb(0x6ee7b7))
-                        .child("AIR-GAPPED · UU NO. 27/2022"),
+                        .child("REDAKTA · LOCAL PROCESSING"),
                 )
                 .child(
                     div()
                         .text_size(px(19.0))
                         .font_weight(FontWeight::BOLD)
                         .text_color(rgb(TEXT_PRIMARY))
-                        .child("Open a PDF or photo to scan and review"),
+                        .child("Review a PDF or photo"),
                 )
                 .child(
                     div()
                         .text_size(px(12.5))
                         .text_color(rgb(TEXT_SECONDARY))
-                        .child("Every detected NIK, name, address, face, or signature is highlighted for review before permanent pixel burn."),
+                        .child("Open files, review the suggested marks, then export a copy. Check every page for missed details before sharing."),
                 )
                 .child(
                     div()
@@ -2762,7 +2762,7 @@ impl RedaktaApp {
                             "278M INT8 ONNX"
                         })
                         .child("PDF · Scanned OCR · Photos")
-                        .child("0 Network Sockets"),
+                        .child("Local processing"),
                 ),
         )
     }
@@ -3450,7 +3450,7 @@ impl RedaktaApp {
                                 .p(px(12.0))
                                 .text_size(px(11.5))
                                 .text_color(rgb(TEXT_MUTED))
-                                .child("Open a PDF to inspect detected UU PDP spans here. You can uncheck any item before burning."),
+                                .child("Review the selected marks here. Check the original for names, faces and other details the model may have missed."),
                         )
                     })
                     .when(
@@ -3934,9 +3934,9 @@ impl RedaktaApp {
                                     .font_weight(FontWeight::BOLD)
                                     .text_color(rgb(if is_lite { AMBER } else { EMERALD }))
                                     .child(if is_lite {
-                                        "HARD NETWORK GUARANTEE · INTERNET USED ONLY FOR MODEL DOWNLOADS"
+                                        "LITE · IMPORT OR DOWNLOAD MODELS"
                                     } else {
-                                        "ALL-IN-ONE OFFLINE BUILD · ZERO HTTP CLIENT COMPILED IN"
+                                        "ALL-IN-ONE · MODELS INCLUDED"
                                     }),
                             )
                             .child(
@@ -3944,9 +3944,9 @@ impl RedaktaApp {
                                     .text_size(px(12.0))
                                     .text_color(rgb(TEXT_PRIMARY))
                                     .child(if is_lite {
-                                        "This Lite executable NEVER sends telemetry, analytics, crash reports, or your documents over the network. Outbound HTTPS is strictly hardcoded to huggingface.co/nusaterra/* and ONLY triggers when you click Download below (every file is SHA-256 verified before loading). Once downloaded, unplug Wi-Fi — all scanning and redaction runs 100% offline."
+                                        "Download models from Hugging Face or import local files. Scanning runs on this computer. Check model licenses before use."
                                     } else {
-                                        "This All-in-One executable is compiled without any HTTP or TLS client crate. Both Redakta Text (278M) and Redakta Vision (9.4M) ship inside the package, and you can also import updated ONNX weights from a local USB drive below."
+                                        "Redakta Text and Vision are included. You can import updates from local storage."
                                     }),
                             ),
                     )
@@ -4062,7 +4062,7 @@ impl RedaktaApp {
                                 div()
                                     .text_size(px(13.0))
                                     .text_color(rgb(TEXT_SECONDARY))
-                                    .child("Core UU PDP (UU No. 27/2022) text classifier for digital PDFs, Word-exported letters, tables, and structured Indonesian administrative files. Detects 11 PII classes (NAMA, NIK, NO_KK, NIP, NPWP, PASPOR, TTL, ALAMAT, NO_HP, EMAIL, REKENING) at 99.73% F1 and 102 ms/doc on laptop CPU while preserving public institutions, DIPA codes, and signing dates."),
+                                    .child("Use Text for typed PDFs and OCR text. Check names, dates and identifiers manually. Text weights use MIT."),
                             )
                             .child(
                                 div()
@@ -4228,7 +4228,7 @@ impl RedaktaApp {
                                 div()
                                     .text_size(px(13.0))
                                     .text_color(rgb(TEXT_SECONDARY))
-                                    .child("OPTIONAL ADD-ON — Install this if you redact phone or WhatsApp photos of e-KTP cards, Kartu Keluarga, payslips, or handwritten forms. Redakta Vision runs 100% OCR-free directly from pixels to detect visual biometrics that text-only OCR misses completely: portrait faces, wet-ink signatures, QR codes, plus skewed/blurred NIK, names, and addresses (93.5% Privacy F1, 355 ms CPU, 0/100 false positives on real Indonesian receipts). Skip this download if you only redact clean digital PDFs."),
+                                    .child("Use Vision for photos, faces, signatures and QR codes. Inspect every mark, especially on blurry images. Vision weights use AGPL-3.0."),
                             )
                             .child(
                                 div()
@@ -4797,7 +4797,7 @@ impl RedaktaApp {
         let net_status = if self.model_busy.is_some() {
             ("DOWNLOADING FROM HUGGINGFACE.CO", AMBER)
         } else {
-            ("OFFLINE · 0 SOCKETS", EMERALD)
+            ("LOCAL PROCESSING", EMERALD)
         };
 
         let last_timing = self
@@ -4898,7 +4898,7 @@ impl RedaktaApp {
                         if self.is_profile_modified() { " *" } else { "" }
                     ))
                     .child(last_timing)
-                    .child("UU PDP (27/2022) · NusaTerra Workbench"),
+                    .child("Review before sharing · NusaTerra Workbench"),
             )
     }
 }

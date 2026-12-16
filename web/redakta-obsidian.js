@@ -2,24 +2,22 @@
 (function () {
   let mode = "review";
   const armed = new Set(["0", "1", "2", "3", "4"]);
-  const btnReview = document.getElementById("mode-review");
-  const btnBurned = document.getElementById("mode-burned");
   const burnBtn = document.getElementById("wb-burn-btn");
   const inspCount = document.getElementById("insp-count");
 
   function sync() {
-    if (!btnReview || !btnBurned || !burnBtn || !inspCount) return;
-    btnReview.classList.toggle("active", mode === "review");
-    btnBurned.classList.toggle("active", mode === "burned");
-    inspCount.textContent = armed.size + " / 5 armed";
+    if (!burnBtn || !inspCount) return;
+    inspCount.textContent = armed.size + " / 5 selected";
     burnBtn.textContent =
       mode === "burned"
-        ? "Burned (" + armed.size + " applied)"
-        : "Burn & Export (" + armed.size + ")";
+        ? "Edit selection"
+        : "Preview (" + armed.size + ")";
 
     document.querySelectorAll(".pii-token").forEach((el) => {
       const id = el.dataset.id;
       const isOn = armed.has(id);
+      el.dataset.original ??= el.textContent;
+      el.textContent = mode === "burned" && isOn ? "[" + el.dataset.lbl + "]" : el.dataset.original;
       el.classList.toggle("review", mode === "review");
       el.classList.toggle("burned", mode === "burned");
       el.classList.toggle("armed", isOn);
@@ -27,12 +25,11 @@
     });
 
     document.querySelectorAll(".finding-row").forEach((row) => {
+      row.setAttribute("aria-pressed", String(armed.has(row.dataset.id)));
       row.classList.toggle("off", !armed.has(row.dataset.id));
     });
   }
 
-  if (btnReview) btnReview.addEventListener("click", () => { mode = "review"; sync(); });
-  if (btnBurned) btnBurned.addEventListener("click", () => { mode = "burned"; sync(); });
   if (burnBtn) burnBtn.addEventListener("click", () => {
     mode = mode === "burned" ? "review" : "burned";
     sync();
@@ -48,22 +45,6 @@
   });
 
   sync();
-})();
-
-// OS auto-detection for primary download button & card highlight
-(function detectOS() {
-  const ua = navigator.userAgent.toLowerCase();
-  let os = "windows";
-  let label = "Windows (.exe)";
-  if (ua.includes("mac")) { os = "macos"; label = "macOS (.dmg)"; }
-  else if (ua.includes("linux")) { os = "linux"; label = "Linux (.tar.gz)"; }
-
-  const primary = document.getElementById("primary-dl-btn");
-  if (primary) {
-    primary.textContent = `Download for ${label} →`;
-  }
-  const card = document.querySelector(`.dl-card[data-os="${os}"]`);
-  if (card) card.classList.add("featured");
 })();
 
 // Interactive Before / After comparison slider
@@ -88,22 +69,30 @@ const PROOF_DATA = {
     before: "assets/digital-before.webp",
     after: "assets/digital-after.webp",
     title: "Surat Keterangan Verifikasi Bantuan (Digital PDF)",
-    desc: "All 19 citizen PII spans (NIK, No. KK, NAMA, TTL, residential address, phone, email, bank account) are scanned, reviewed, and permanently burned in ~0.8 seconds on a plain laptop CPU.",
+    desc: "The passport number is covered but incorrectly labeled REKENING (bank account). Review both the placement and the label of each mark.",
   },
   scanned: {
     before: "assets/scanned-before.webp",
     after: "assets/scanned-after.webp",
-    title: "Photocopied & Rubber-Stamped Scan (Zero Text Layer, Bundled OCR)",
-    desc: "Auto-detected as an image-only scan: Redakta runs bundled Indonesian Tesseract OCR + 265 MB INT8 ONNX and burns redaction bars directly into raster pixels — 0/19 PII leaked, 9/9 public items intact.",
+    title: "Photocopied & Rubber-Stamped Scan (Zero Text Layer, OCR)",
+    desc: "This example uses Indonesian Tesseract OCR before the text model marks personal details. Check blurry or skewed text carefully.",
   },
 };
 
+function activate(group, selected) {
+  document.querySelectorAll(group).forEach(button => {
+    button.classList.toggle("active", button === selected);
+    button.setAttribute("aria-pressed", String(button === selected));
+  });
+}
+activate("#proof-tabs button",document.querySelector("[data-proof=digital]"));
+activate(".code-tab",document.querySelector("[data-tab=onnx]"));
 document.querySelectorAll("#proof-tabs button").forEach((btn) => {
   btn.addEventListener("click", () => {
     const key = btn.dataset.proof;
     const item = PROOF_DATA[key];
     if (!item) return;
-    document.querySelectorAll("#proof-tabs button").forEach((b) => b.classList.toggle("active", b === btn));
+    activate("#proof-tabs button",btn);
     document.getElementById("img-before").src = item.before;
     document.getElementById("img-after").src = item.after;
     document.getElementById("proof-title").textContent = item.title;
@@ -113,8 +102,8 @@ document.querySelectorAll("#proof-tabs button").forEach((btn) => {
 
 // Developer Bench code tabs
 const CODE_SNIPPETS = {
-  onnx: `# Zero-PyTorch CPU inference (~704 MB RAM, zero GPU, 102 ms/doc)
-pip install onnxruntime tokenizers huggingface-hub numpy
+  onnx: `# Run Redakta Text with ONNX Runtime on CPU
+# pip install onnxruntime tokenizers huggingface-hub numpy
 
 import numpy as np, onnxruntime as ort
 from huggingface_hub import hf_hub_download
@@ -132,7 +121,7 @@ logits = sess.run(["logits"], {
     "attention_mask": np.array([enc.attention_mask], dtype=np.int64),
 })[0]`,
   transformers: `# Hugging Face Transformers (PyTorch safetensors, MIT)
-pip install transformers torch
+# pip install transformers torch
 
 from transformers import pipeline
 
@@ -151,8 +140,8 @@ for ent in redactor(text):
   --min-score 0.50 \\
   --audit input_audit.json
 
-# Verify zero recoverable text remains in output PDF
-pdftotext input_REDACTED.pdf - | wc -c   # -> 0`,
+# Inspect the text layer, then review the visible pages
+pdftotext input_REDACTED.pdf - | wc -c`,
   bibtex: `@article{irawan2026redakta,
   title   = {Redakta: A 278M Air-Gapped Indonesian UU PDP PII Redactor Outperforming Fine-Tuned 7B LLMs},
   author  = {Irawan, M. Dedi and Harviansyah, Rivaldo},
@@ -168,7 +157,8 @@ let activeTab = "onnx";
 document.querySelectorAll(".code-tab").forEach((tab) => {
   tab.addEventListener("click", () => {
     activeTab = tab.dataset.tab;
-    document.querySelectorAll(".code-tab").forEach((t) => t.classList.toggle("active", t === tab));
+    activate(".code-tab",tab);
+    copyBtn.textContent = "Copy";
     if (codePre) codePre.textContent = CODE_SNIPPETS[activeTab];
   });
 });
@@ -181,6 +171,9 @@ if (copyBtn) {
       await navigator.clipboard.writeText(CODE_SNIPPETS[activeTab]);
       copyBtn.textContent = "Copied";
       setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
-    } catch (_) {}
+    } catch {
+      window.getSelection().selectAllChildren(codePre);
+      copyBtn.textContent = "Select & copy";
+    }
   });
 }
